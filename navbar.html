@@ -1,0 +1,40 @@
+<div class="logo">My Institute</div>
+<ul class="nav-links">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="courses.html">Courses</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="enroll.html">Enroll</a></li>
+</ul>
+<a href="enroll.html" class="enroll-btn">Enroll Now</a>
+
+<!-- Hamburger menu icon -->
+<div class="hamburger">
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+
+<script>
+  // Hamburger toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    hamburger.classList.toggle('active');
+  });
+
+  // Highlight active link
+  function highlightActivePage() {
+    const links = document.querySelectorAll('.nav-links a');
+    const path = window.location.pathname.split('/').pop();
+    links.forEach(link => {
+      if (link.getAttribute('href') === path) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  highlightActivePage();
+</script>
